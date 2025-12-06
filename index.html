@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conexión de Redes & Ciberseguridad</title>
+  <meta name="description" content="Página educativa sobre conexión de redes y ciberseguridad. Incluye navegación, buscador y sección de recursos." />
+  <style>
+    :root{
+      --bg1: #0f172a; /* fondo nocturno */
+      --accent1: #7c3aed; /* morado */
+      --accent2: #06b6d4; /* cian */
+      --card: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.04);
+      --text: #e6eef8;
+      --muted: #9fb0c8;
+      --radius: 14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg1) 0%, #071028 60%);color:var(--text);-webkit-font-smoothing:antialiased;padding-bottom:80px;
+      background-attachment: fixed;
+    }
+    .container{max-width:1100px;margin:36px auto;padding:20px}
+
+    /* Navbar */
+    header{backdrop-filter: blur(6px);background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.06));padding:14px;border-radius:12px;box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    .brand h1{font-size:18px;margin:0}
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+    nav a:hover{background:var(--card)}
+
+    /* Search */
+    .search-wrap{display:flex;gap:12px;align-items:center}
+    .search{display:flex;align-items:center;background:var(--glass);padding:8px;border-radius:12px;gap:8px}
+    .search input{background:transparent;border:0;outline:none;color:var(--text);padding:6px;font-size:14px}
+    .btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;padding:8px 12px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+
+    /* Main content */
+    main{margin-top:20px;display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:var(--radius);box-shadow: 0 8px 30px rgba(2,6,23,0.6);}
+    .hero{display:flex;flex-direction:column;gap:12px}
+    .hero h2{margin:0;font-size:22px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Sections list */
+    .sections{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    section.topic{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+    section.topic h3{margin:0 0 6px 0}
+    section.topic p{margin:0;color:var(--muted)}
+
+    /* Sidebar */
+    aside{position:sticky;top:28px}
+    .toc{display:flex;flex-direction:column;gap:8px}
+    .toc a{padding:8px;border-radius:8px;text-decoration:none;color:var(--text);display:block}
+    .toc a:hover{background:var(--card)}
+
+    footer{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(90deg, rgba(3,7,18,0.9), rgba(4,10,30,0.85));padding:12px 20px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(6px)}
+
+    /* Responsive */
+    @media (max-width:900px){main{grid-template-columns:1fr}aside{position:relative;top:0}nav ul{display:none}}
+
+    /* highlight for search */
+    .highlight{outline:3px solid rgba(124,58,237,0.14);box-shadow:0 8px 20px rgba(7,10,24,0.6)}
+
+    /* small helpers */
+    .k{display:inline-block;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,0.03);font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">CN</div>
+          <div>
+            <h1>Conexión de Redes & Ciberseguridad</h1>
+            <div class="muted">Guía práctica y conceptos clave</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px">
+          
+
+          <div class="search-wrap">
+            <div class="search" role="search" aria-label="Buscar en la página">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.5"/></svg>
+              <input id="searchInput" type="search" placeholder="Buscar (ej: TCP, firewall, VLAN)..." />
+            </div>
+            <button class="btn" id="clearBtn">Limpiar</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div>
+        <section id="introduccion" class="card hero" data-search="introduccion resumen objetivo">
+          <h2>Introducción</h2>
+          <p class="muted">Esta página cubre desde los conceptos básicos de conexión en redes hasta prácticas esenciales de ciberseguridad. Usa el buscador para encontrar rápidamente temas o términos.</p>
+        </section>
+
+        <div class="sections">
+          <section id="redes" class="topic" data-search="redes topologia switches routers vlan lan wan wifi redes cableadas inalambricas protocolos subnetting direccionamiento ip">
+            <h3>Redes: conceptos y topologías</h3>
+            <p>Una red es un conjunto de dispositivos interconectados que comparten información y recursos. Pueden ser cableadas o inalámbricas y se clasifican en LAN, WAN, MAN y PAN según su alcance. Además, existen varias topologías físicas y lógicas como estrella, bus, anillo y malla, cada una con características específicas en rendimiento, resiliencia y costos.</p>
+            <p>Las redes modernas utilizan switches administrables que permiten VLANs para segmentar tráfico, mejorar la seguridad y optimizar el rendimiento. Los routers gestionan el tráfico entre redes distintas, aplicando reglas de encaminamiento y seguridad.</p>
+          </section>
+
+          <section id="componentes" class="topic" data-search="componentes hardware switch router firewall access point modem cables ethernet fibra patch panel poe">
+            <h3>Componentes físicos y cableado</h3>
+            <p>Los componentes esenciales en una red incluyen switches, routers, firewalls, access points, modems y servidores. El switch conecta múltiples dispositivos dentro de una misma red, mientras que el router conecta diferentes redes entre sí, aplicando políticas y rutas.</p>
+            <p>En cuanto al cableado, los más comunes son cables Ethernet (Cat5e, Cat6, Cat6a, Cat7) y fibra óptica para mayores distancias y velocidades. Los patch panels organizan y distribuyen el cableado estructurado dentro de racks diseñados para mantener orden y ventilación.</p>
+          </section>
+
+          <section id="protocolos" class="topic" data-search="protocolos tcp ip udp dns dhcp http https ssl tls icmp arp osi tcp-ip capas direccionamiento puertos">
+            <h3>Protocolos y modelos OSI / TCP-IP</h3>
+            <p>El modelo OSI describe siete capas: Física, Enlace, Red, Transporte, Sesión, Presentación y Aplicación. Cada una cumple funciones específicas, desde la transmisión de bits hasta la interfaz final con el usuario.</p>
+            <p>El modelo TCP/IP simplifica estas funciones en cuatro capas: Acceso, Internet, Transporte y Aplicación. Dentro de este modelo operan protocolos fundamentales como IP (direccionamiento), TCP (transmisión confiable), UDP (rápida pero no confiable), DNS (resolución de nombres), DHCP (asignación automática de IPs) y HTTPS con certificados SSL/TLS para conexiones seguras.</p>
+          </section>
+
+          <section id="seguridad" class="topic" data-search="seguridad ciberseguridad firewall ids ips malware ransomware phishing ddos proteccion vpn pentesting autenticacion mfa">
+            <h3>Ciberseguridad: amenazas y defensas</h3>
+            <p>La ciberseguridad se encarga de proteger sistemas, redes y datos contra accesos no autorizados o ataques maliciosos. Las amenazas más comunes incluyen malware, ransomware, phishing, SQL injection y ataques DDoS que pueden poner en riesgo la disponibilidad de un servicio.</p>
+            <p>Las defensas incluyen firewalls, sistemas de detección (IDS) y prevención (IPS) de intrusos, autenticación multifactor (MFA), uso de VPN para cifrado de tráfico, segmentación de redes y políticas de acceso basadas en roles (RBAC).</p>
+            <p>La educación del usuario también es clave: muchos ataques tienen éxito debido a ingeniería social y falta de capacitación.</p>
+          </section>
+
+          <section id="practicas" class="topic" data-search="practicas seguridad actualizaciones parches contraseñas seguras backups monitoreo endurecimiento hardening">
+            <h3>Buenas prácticas</h3>
+            <p>Para mantener sistemas seguros se recomienda aplicar parches y actualizaciones periódicas, implementar contraseñas fuertes o gestores de contraseñas, usar autenticación multifactor, segmentar redes mediante VLANs y realizar copias de seguridad regularmente.</p>
+            <p>El hardening de sistemas consiste en deshabilitar servicios innecesarios, restringir accesos, registrar eventos y monitorear constantemente el estado de la red con herramientas SIEM.</p>
+          </section>
+
+          <section id="herramientas" class="topic" data-search="herramientas nmap wireshark metasploit burpsuite tcpdump openssl">
+            <h3>Herramientas útiles</h3>
+            <p>Nmap para escaneo, Wireshark/tcpdump para captura, OpenSSL para pruebas de cifrado, Burp Suite para pruebas web. Uso responsable: siempre con permiso.</p>
+          </section>
+
+          <section id="recursos" class="topic" data-search="recursos libros cursos certificaciones ccna cissp online">
+            <h3>Recursos y certificaciones</h3>
+            <p>Enlaces a cursos, libros y certificaciones relevantes (ej. CCNA, CompTIA Security+, CISSP) para quien quiere profundizar.</p>
+          </section>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h4>Índice rápido</h4>
+          <nav class="toc" aria-label="Índice de la página">
+            <a href="#introduccion">Introducción</a>
+            <a href="#redes">Redes</a>
+            <a href="#componentes">Componentes</a>
+            <a href="#protocolos">Protocolos</a>
+            <a href="#seguridad">Ciberseguridad</a>
+            <a href="#practicas">Buenas prácticas</a>
+            <a href="#herramientas">Herramientas</a>
+            <a href="#recursos">Recursos</a>
+          </nav>
+
+          
+          
+
+        
+
+  <footer>
+    <div>© <span id="year"></span> Conexión de Redes & Ciberseguridad</div>
+    <p>
+  Escuela Tecnica N°1 de Monteros<br>
+</p>
+
+    <div>Creado por <strong><p>
+  Barrionuevo Ivan<br>
+  Contreras Benjamin<br>
+  Vaquera Prado Emanuel
+</p>
+</strong></div>
+  </footer>
+
+  <script>
+    // Set year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth',block:'start'});
+          // small highlight effect
+          target.classList.add('highlight');
+          setTimeout(()=>target.classList.remove('highlight'),1600);
+        }
+      });
+    });
+
+    // Search functionality: filters sections by data-search and text content
+    const input = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const sections = Array.from(document.querySelectorAll('section.topic, section#introduccion'));
+
+    function doSearch(){
+      const q = input.value.trim().toLowerCase();
+      if(!q){
+        sections.forEach(s=>{s.style.display='block'});
+        return;
+      }
+      sections.forEach(s=>{
+        const meta = (s.getAttribute('data-search')||'') + ' ' + s.textContent;
+        if(meta.toLowerCase().includes(q)){
+          s.style.display='block';
+        } else {
+          s.style.display='none';
+        }
+      });
+    }
+
+    input.addEventListener('input', doSearch);
+    clearBtn.addEventListener('click', ()=>{input.value='';doSearch();input.focus();});
+
+    // Accessibility: focus styles for keyboard users
+    document.body.addEventListener('keyup', (e)=>{
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+
+  </script>
+</body>
+</html>
